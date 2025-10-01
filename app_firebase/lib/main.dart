@@ -106,8 +106,10 @@ class _ListPageState extends State<ListPage> {
                             icon: Icon(Icons.delete, color: Colors.red),
                             onPressed: () async {
                               await FirebaseFirestore.instance
-                                  .collection('tasks')
-                                  .doc() // task.id é o ID do documento
+                                  .collection('tarefas')
+                                  .doc(
+                                    'tarefas.id',
+                                  ) // task.id é o ID do documento
                                   .delete();
                             },
                           ),
